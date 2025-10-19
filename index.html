@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Glenda Rachel 💜</title>
+<style>
+  /* ---------- BASE ---------- */
+  :root{
+    --bg1:#070012;
+    --bg2:#1b002b;
+    --accent:#b56aff;
+    --accent2:#6f2bd8;
+    --gold:#f7d86b;
+    --muted: rgba(255,255,255,0.12);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  body{
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(180,106,255,0.08), transparent),
+                linear-gradient(160deg,var(--bg1) 0%, var(--bg2) 60%);
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+    scroll-behavior: smooth;
+  }
+  a{color:var(--gold)}
+  /* ---------- HEADER / HERO ---------- */
+  header{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:48px 20px;
+    text-align:center;
+  }
+  .hero-card{
+    max-width:920px;
+    width:100%;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:20px;
+    padding:34px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.6), inset 0 0 40px rgba(111,43,216,0.04);
+    border:1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px);
+  }
+  .title {
+    font-size:2.8rem;
+    letter-spacing: -1px;
+    margin:0 0 10px 0;
+    color: linear-gradient(90deg,#fff,var(--accent));
+    text-shadow: 0 6px 30px rgba(111,43,216,0.18);
+  }
+  .subtitle{
+    margin:6px 0 18px 0;
+    font-size:1.05rem;
+    color:rgba(255,255,255,0.9);
+  }
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .btn{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    padding:10px 18px;border-radius:12px;border:none;color:#fff;font-weight:700;cursor:pointer;
+    box-shadow:0 8px 30px rgba(111,43,216,0.18);
+    transform:translateZ(0);
+  }
+  .btn.ghost{
+    background:transparent;border:1px solid rgba(255,255,255,0.08);
+    color:#fff;font-weight:600;
+  }
+
+  /* ---------- STARS + PARTICLES ---------- */
+  .particles, .hearts { position: absolute; inset: 0; pointer-events: none; z-index:0; }
+  .particle{ position:absolute; width:6px; height:6px; border-radius:50%; background:rgba(247,216,107,0.9); box-shadow:0 0 8px rgba(247,216,107,0.1)}
+  .glow{ position:absolute; width:120px; height:120px; border-radius:50%; filter: blur(36px); opacity:0.12; background: radial-gradient(circle at 30% 30%, rgba(181,106,255,0.9), transparent 40%);}
+
+  /* hearts */
+  .heart{
+    width:18px;height:18px;position:absolute;transform:rotate(-45deg);background:#ff7bb8;border-radius:2px;opacity:0.95;
+  }
+  .heart:before,.heart:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#ff7bb8}
+  .heart:before{top:-9px;left:0}
+  .heart:after{left:9px;top:0}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 24px;position:relative;z-index:2}
+  .content{max-width:980px;margin:0 auto}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    border-radius:14px;padding:20px;margin:18px 0;border:1px solid rgba(255,255,255,0.04);
+    box-shadow:0 8px 30px rgba(0,0,0,0.6);
+    transform:translateY(18px);
+    opacity:0; transition: all 700ms cubic-bezier(.2,.9,.2,1);
+  }
+  .card.revealed{ transform:none; opacity:1; }
+
+  .timeline{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:900px){ .timeline{grid-template-columns:repeat(2,1fr)} }
+
+  .month-title{font-weight:800;color:var(--accent);font-size:1.15rem}
+  .month-text{margin-top:8px;color:rgba(255,255,255,0.92);line-height:1.45}
+
+  /* image placeholder */
+  .img-placeholder{
+    width:100%;height:180px; background: linear-gradient(120deg,#140024,#2d003d); border-radius:10px; display:flex;align-items:center;justify-content:center;color:#fff;
+    font-weight:700; letter-spacing:0.6px; font-size:0.95rem;
+    border: 1px dashed rgba(255,255,255,0.04);
+  }
+
+  /* quote style */
+  .big-quote{
+    font-size:1.05rem;padding:16px;border-radius:12px;background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.03);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .byline{color:rgba(255,255,255,0.55);font-size:0.9rem}
+
+  /* footer / final */
+  .final{
+    text-align:center;padding:60px 20px;border-radius:14px;
+    background:linear-gradient(180deg, rgba(111,43,216,0.06), rgba(181,106,255,0.02));
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .final h3{font-size:1.6rem;margin:8px 0}
+  .final p{color:rgba(255,255,255,0.92);line-height:1.5;margin:10px auto;max-width:760px}
+
+  /* tiny helper */
+  .muted{color:rgba(255,255,255,0.6);font-size:0.92rem}
+  .spacer{height:20px}
+
+  /* fancy scroll indicator */
+  .down-arrow{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;opacity:0.9}
+  .down-arrow svg{width:36px;height:36px;stroke:var(--gold);stroke-width:1.5;fill:none;filter:drop-shadow(0 6px 18px rgba(111,43,216,0.12))}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES & HEARTS -->
+<div class="particles" aria-hidden="true"></div>
+<div class="hearts" aria-hidden="true"></div>
+
+<!-- HERO -->
+<header>
+  <div class="hero-card">
+    <div style="display:flex;gap:18px;align-items:center;justify-content:center;flex-direction:column">
+      <h1 class="title">Happy Birthday, Glenda Rachel 💜</h1>
+      <div class="subtitle">From January → October — our little chaotic, soft, hyper friendship story. Scroll to enter the Friendship Universe.</div>
+
+      <div class="cta-row">
+        <button class="btn" onclick="document.querySelector('#timeline').scrollIntoView({behavior:'smooth'})">Enter the Friendship Universe</button>
+        <button class="btn ghost" onclick="document.querySelector('#wishes').scrollIntoView({behavior:'smooth'})">Birthday Wishes</button>
+      </div>
+
+      <div style="margin-top:18px;color:rgba(255,255,255,0.7);font-size:0.95rem">
+        Tip: open in Chrome on phone for full vibes. Add your pics later by replacing placeholders.
+      </div>
+    </div>
+
+    <div class="down-arrow" onclick="document.querySelector('#timeline').scrollIntoView({behavior:'smooth'})" title="Scroll">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </div>
+</header>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="content">
+    <h2 style="text-align:center;margin-bottom:8px;color:var(--gold)">The Roadmap</h2>
+    <p style="text-align:center;color:rgba(255,255,255,0.75);margin-bottom:22px">Click or tap each card to read the little note. These are the vibes from when we met to now.</p>
+
+    <div class="timeline" id="timelineGrid">
+      <!-- Month Card (repeat) -->
+      <div class="card" data-month="January">
+        <div class="month-title">January — The Meeting</div>
+        <div class="month-text">
+          We met through anime chats. You were already chaotic and cute — I knew trouble when I saw it. <span class="muted">("Black Clover? yes.")</span>
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Image placeholder — put a cute screenshot here later</div>
+      </div>
+
+      <div class="card" data-month="February">
+        <div class="month-title">February — Getting Closer</div>
+        <div class="month-text">
+          Jokes turned to memes, memes turned to late-night text wars. You call me "slave" and I secretly love it. (I said secretly.)
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Placeholder: caption your dumb inside-joke here</div>
+      </div>
+
+      <div class="card" data-month="March">
+        <div class="month-title">March — Inside-Joke Era</div>
+        <div class="month-text">
+          Inside jokes everywhere. Our chat could be a sitcom. You bully me; I bully you; it's the perfect balance.
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Placeholder for that one meme you sent</div>
+      </div>
+
+      <div class="card" data-month="April">
+        <div class="month-title">April — Anime Nights</div>
+        <div class="month-text">
+          Late-night anime deep dives (Black Clover stan alert). We stared at screens and somehow stared at each other’s messages more.
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Screenshot placeholder</div>
+      </div>
+
+      <div class="card" data-month="May">
+        <div class="month-title">May — Hanging Out</div>
+        <div class="month-text">
+          We started actually going out. Teasing turned physical—like pokes and fake slaps. You kept calling me your property and I kept laughing.
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Placeholder: our first hangout pic</div>
+      </div>
+
+      <div class="card" data-month="June">
+        <div class="month-title">June — Lowkey Feels</div>
+        <div class="month-text">
+          Friendship was obvious, feelings? quiet. I started catching myself smiling at your text like an idiot. You were loud and I was soft.
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Placeholder</div>
+      </div>
+
+      <div class="card" data-month="July">
+        <div class="month-title">July — Meme Warfare</div>
+        <div class="month-text">
+          We perfected the art of meme replies. Your dog jokes were iconic. Your hyper energy is a whole religion.
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Placeholder</div>
+      </div>
+
+      <div class="card" data-month="August">
+        <div class="month-title">August — Teasing Masterclass</div>
+        <div class="month-text">
+          You bossed me around and I acted like I could take it. But inside? I was melting. You always win the teasing rounds.
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Placeholder</div>
+      </div>
+
+      <div class="card" data-month="September">
+        <div class="month-title">September — Besties Energy</div>
+        <div class="month-text">
+          We became the duo. People noticed. I noticed too: you matter more than I let myself say out loud.
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Placeholder</div>
+      </div>
+
+      <div class="card" data-month="October">
+        <div class="month-title">October — Now</div>
+        <div class="month-text">
+          Hyper homegirl mode. We're still in grade 8, still chaotic, still laughing. But next year Windhoek is coming and my chest hurts a little often.
+        </div>
+        <div class="spacer"></div>
+        <div class="img-placeholder">Placeholder: current mood</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WISHES + QUOTES -->
+<section id="wishes">
+  <div class="content">
+    <h2 style="text-align:center;margin-bottom:8px;color:var(--accent)">Birthday Wishes & Verses</h2>
+    <p style="text-align:center;color:rgba(255,255,255,0.72);margin-bottom:22px">Tap the boxes for more lines — I mixed playful, tender and spiritual.</p>
+
+    <div class="card big-quote" id="quote1" onclick="randomQuote()">
+      <div id="quoteText">Tap me for a birthday line — can be teasing, soft, or spiritual.</div>
+      <div class="byline">— Mwala</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr;gap:12px">
+      <div class="card">
+        <div class="month-title">Bible Verses</div>
+        <div class="month-text" style="margin-top:10px">
+          <strong>Proverbs 17:17</strong> — "A friend loves at all times."<br/>
+          <strong>Ecclesiastes 4:9-10</strong> — "Two are better than one... If one falls down, the other helps up."<br/>
+          <strong>Romans 12:10</strong> — "Be devoted to one another in love."<br/>
+          <strong>John 15:13</strong> — "Greater love has no one than this: to lay down one's life for one's friends." <span class="muted"> (deep)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="month-title">Playful / Teasing Lines</div>
+        <div class="month-text" style="margin-top:10px">
+          • "Stop calling me slave unless you wanna pay rent in my head." <br/>
+          • "You bully me, I act like I hate it — secretly your biggest fan." <br/>
+          • "You and your dog jokes are illegal in 3 countries." <br/>
+          • "If being cute was a crime, you'd be on the most wanted list." <br/>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="month-title">Soft Flirty Lines (safe)</div>
+        <div class="month-text" style="margin-top:10px">
+          • "When you text, my day stops being boring." <br/>
+          • "I lowkey want more than best friends, but I’ll take today and every laugh." <br/>
+          • "Distance? Nah. We’ll just keep having late-night calls and stupid inside jokes." <br/>
+          • "You’re my favorite kind of chaos." <br/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WINDHOEK (Moving away) -->
+<section id="moving">
+  <div class="content">
+    <div class="card final">
+      <h3>Windhoek next year — not goodbye, just next chapter</h3>
+      <p>We’re both gonna change. Streets, routines, even the weather. But missing you earlier is already practice for missing you later — and I’ll practice texting you dumb stuff till you roll your eyes across provinces. You taught me how loud a laugh can be; I’m taking that with me. 💜</p>
+
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap">
+        <button class="btn" onclick="triggerHeartTrail()">Send her a heart trail</button>
+        <button class="btn ghost" onclick="confetti()">Birthday fireworks</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:40px 20px;text-align:center;color:rgba(255,255,255,0.72);font-size:0.95rem">
+  <div style="max-width:760px;margin:0 auto;">
+    Made with chaotic love and too many inside jokes. <br/>
+    <span class="muted">Open in Chrome for best mobile vibes. Want this hosted? Use GitHub Pages & name file index.html — I can walk you through it.</span>
+  </div>
+</footer>
+
+<!-- AUDIO (optional) -->
+<!-- Replace src with an mp3 link or file you upload; browsers may block autoplay on mobile -->
+<audio id="bgm" loop preload="auto">
+  <!-- <source src="your-music-file.mp3" type="audio/mpeg"> -->
+</audio>
+
+<script>
+  /* ---------- PARTICLES / HEARTS SPAWNER ---------- */
+  const particlesEl = document.querySelector('.particles');
+  const heartsEl = document.querySelector('.hearts');
+
+  // spawn golden star particles
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random()*100 + "%";
+    p.style.top = Math.random()*100 + "%";
+    const s = (Math.random()*6)+3;
+    p.style.width = s+'px'; p.style.height = s+'px';
+    p.style.opacity = Math.random()*0.8 + 0.2;
+    particlesEl.appendChild(p);
+  }
+
+  // spawn floating hearts that slowly drift
+  function spawnHearts(count=10){
+    for(let i=0;i<count;i++){
+      const h = document.createElement('div');
+      h.classList.add('heart');
+      h.style.left = (Math.random()*100) + "%";
+      h.style.top = (50 + Math.random()*40) + "%";
+      h.style.opacity = 0.95;
+      heartsEl.appendChild(h);
+      // animate with CSS transform via JS
+      const dx = (Math.random()*120 - 60);
+      const dur = 7000 + Math.random()*5000;
+      h.animate([
+        { transform: `translateY(0) translateX(0) scale(0.9)`, opacity:1 },
+        { transform: `translateY(-400px) translateX(${dx}px) scale(1.2)`, opacity:0 }
+      ], { duration: dur, easing:'cubic-bezier(.2,.9,.2,1)'});
+      setTimeout(()=>h.remove(), dur+50);
+    }
+  }
+  // repeat on interval quietly
+  setInterval(()=>spawnHearts(6), 4200);
+  spawnHearts(8);
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  const cards = document.querySelectorAll('.card');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('revealed');
+    });
+  }, {threshold:0.12});
+  cards.forEach(c=>io.observe(c));
+
+  /* ---------- RANDOM QUOTE / TAP ---------- */
+  const lines = [
+    "You’re my hyper homegirl and I wouldn’t trade your chaos for calm.",
+    "Stop calling me slave unless you wanna pay rent in my brain (jk but also?)",
+    "Proverbs 17:17 — A friend loves at all times. That’s you, every time.",
+    "I lowkey want more than 'best friend' but for now I’ll keep stealing your hoodie.",
+    "Even if Windhoek tries to take you, my phone battery and I will fight it.",
+    "You make normal days feel like anime finales.",
+    "Romans 12:10 — Devoted to one another in love. You got that energy.",
+    "I bully you back because I care. Fight me and then hug me.",
+    "When you call me names, I pretend I hate it but I blush 7/10 times.",
+    "John 15:13 — Greater love has no one than this: friends who would do anything."
+  ];
+  function randomQuote(){
+    const q = lines[Math.floor(Math.random()*lines.length)];
+    document.getElementById('quoteText').innerText = q;
+    // tiny pulse
+    const box = document.getElementById('quote1');
+    box.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:420});
+  }
+
+  /* ---------- CONFETTI / FIREWORKS ---------- */
+  function confetti(){
+    for(let i=0;i<28;i++){
+      const d = document.createElement('div');
+      d.style.position='fixed'; d.style.left=(20+Math.random()*60)+'%'; d.style.top=(20+Math.random()*60)+'%';
+      d.style.width='8px'; d.style.height='8px'; d.style.borderRadius='3px';
+      d.style.background = ['#ff7bb8','#b56aff','#f7d86b','#6f2bd8'][Math.floor(Math.random()*4)];
+      d.style.zIndex=9999;
+      d.style.opacity=1; document.body.appendChild(d);
+      const angle = (Math.random()*360) * (Math.PI/180);
+      const dist = 120 + Math.random()*260;
+      d.animate([
+        { transform: 'translate(0,0) scale(1)', opacity:1},
+        { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0.9)`, opacity:0}
+      ], {duration:900 + Math.random()*700, easing:'cubic-bezier(.2,.9,.2,1)'});
+      setTimeout(()=>d.remove(), 1700);
+    }
+  }
+
+  /* ---------- HEART TRAIL (for the send heart effect) ---------- */
+  function triggerHeartTrail(){
+    let x = window.innerWidth/2, y = window.innerHeight/2;
+    const trail = setInterval(()=>{
+      const h = document.createElement('div');
+      h.className='heart';
+      h.style.left = (x + (Math.random()*160-80)) + 'px';
+      h.style.top = (y + (Math.random()*80-60)) + 'px';
+      document.body.appendChild(h);
+      h.animate([{transform:'translateY(0) scale(0.9)'},{transform:'translateY(-280px) scale(1.1)'}],{duration:1800});
+      setTimeout(()=>h.remove(),2000);
+    },120);
+    setTimeout(()=>clearInterval(trail),1600);
+  }
+
+  /* ---------- OPTIONAL: PLAY MUSIC (requires user gesture on many browsers) ---------- */
+  // document.getElementById('bgm').src = 'YOUR_MUSIC_FILE.mp3'; // uncomment + set src if you have an mp3
+  // To start music: call document.getElementById('bgm').play() after a user click
+
+  /* ---------- TAP MONTH CARD: show a sweet modal alert ---------- */
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const m = card.getAttribute('data-month') || 'moment';
+      const text = card.querySelector('.month-text').innerText;
+      // simple modal-like
+      showModal(m, text);
+    });
+  });
+
+  function showModal(title, text){
+    const modal = document.createElement('div');
+    modal.style.position='fixed'; modal.style.inset=0; modal.style.background='rgba(0,0,0,0.6)'; modal.style.display='flex';
+    modal.style.alignItems='center'; modal.style.justifyContent='center'; modal.style.zIndex=9999;
+    const box = document.createElement('div');
+    box.style.background='linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))';
+    box.style.padding='20px'; box.style.borderRadius='14px'; box.style.maxWidth='700px'; box.style.width='92%';
+    box.innerHTML = `<h3 style="margin:0 0 8px 0;color:var(--accent)">${title}</h3>
+                     <div style="color:rgba(255,255,255,0.95);line-height:1.45">${text}</div>
+                     <div style="text-align:right;margin-top:14px"><button class="btn" id="closeModal">Close</button></div>`;
+    modal.appendChild(box);
+    document.body.appendChild(modal);
+    document.getElementById('closeModal').addEventListener('click', ()=>modal.remove());
+  }
+
+  // small accessibility: allow ESC to close modals
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'){ document.querySelectorAll('div[role="dialog"]').forEach(d=>d.remove()); } });
+
+</script>
+</body>
+  </html>
